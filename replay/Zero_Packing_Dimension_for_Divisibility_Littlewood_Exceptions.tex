@@ -1,0 +1,602 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[top=24mm,bottom=25mm,left=25mm,right=25mm,headheight=14pt,footskip=24pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Zero Packing Dimension for Exceptions to Littlewood Approximation with a Divisibility Condition},pdfauthor={Tuomas Peronvuo}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\II}{\mathrm I}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Cl}{\overline{Y}}
+\newcommand{\ol}{\overline}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\du}{\,\mathrm du}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\restr}{\,\big|\,}
+\newcommand{\nn}[1]{\left\lfloor b^n #1\right\rfloor}
+\newcommand{\pf}{\mathcal B}
+\newcommand{\q}[2]{[#1]_{#2}}
+\newcommand{\FO}{\mathsf F}
+\newcommand{\Ent}{h_{\rm j}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\Lmad}{\mathbf{LMad}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vp}{v_p}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Pp}{\mathbb P^1(\Qp)}
+\newcommand{\ZP}{\mathbb Z[1/p]}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Bdim}{\overline{\dim}_{\rm B}}
+\newcommand{\sL}{\mathrm{SL}_2}
+\newcommand{\sU}{\mathrm{U}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lam}{\lambda}
+\newcommand{\mb}{m_X}
+\newcommand{\sH}{\mathsf H}
+\newcommand{\ssig}{\mathsf S}
+\newcommand{\nnorm}[1]{\left\|#1\right\|}
+\newcommand{\ds}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\hg}[1]{\max(1,|#1|)}
+\newcommand{\al}{\boldsymbol\alpha}
+\newcommand{\ttt}{\boldsymbol\theta}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\rd}[2]{\operatorname{dist}(#1,#2\Z)}
+\newcommand{\Bad}{\mathrm{Bad}}
+\newcommand{\mone}{\lambda_1}
+\newcommand{\mtwo}{\lambda_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\LD}{\mathrm{Ldiv}}
+\newcommand{\flow}{\mathcal A}
+\newcommand{\pcell}{\mathcal P}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\eps}{\varepsilon}
+
+\title[Zero-Dimensional Exceptions for Divisibility Littlewood]{Zero Packing Dimension for Exceptions to Littlewood Approximation with a Divisibility Condition}
+\author{Tuomas Peronvuo}
+\address{Independent Researcher}
+\date{December 28, 2026}
+\subjclass[2020]{11J13, 37A17, 28A80, 11K55}
+\keywords{Littlewood conjecture, divisibility condition, homogeneous dynamics, measure rigidity, packing dimension, escape of mass}
+
+\begin{document}
+
+\begin{abstract}
+De Mathan (\emph{J.~Th\'eor. Nombres Bordeaux} 36, 2024, p.~1007) asked whether the exceptional set of real pairs $(\alpha,\beta)$ failing Littlewood approximation by primitive triples $(q,r,s)$ with a prescribed divisor $D\mid q$ has Hausdorff dimension zero (both unrestricted and among simultaneously badly approximable pairs). We answer both questions affirmatively and prove that the exceptional set is a countable union of compact sets of upper box dimension zero, hence has packing and Hausdorff dimension zero, with an extension to every dimension $d\ge2$. Whereas avoiding primitive multiples of $D$ keeps the second successive minimum $\lambda_2$ bounded away from zero, a single short lattice line may plunge arbitrarily deep into the cusp; we rule out escape of mass by showing via two diagonal rescalings that mass loss forces atomic conditional distributions in both expanding coordinates, contradicting positive entropy and Einsiedler--Katok--Lindenstrauss measure rigidity. By contrast, requiring $D\mid r$ as well yields Hausdorff dimension one.
+\end{abstract}
+
+\maketitle
+
+\section{Statement}
+For $z=(\alpha,\beta)\in\R^2$, condition $(\LD)$ means that for
+every integer $D\ge1$ and every $\eps>0$ there are integers $q,r,s$
+with
+\begin{equation}\label{div}
+ q>0,\quad D\mid q,\quad \gcd(q,r,s)=1,\quad
+ q|q\alpha-r|\,|q\beta-s|\le\eps .
+\end{equation}
+\begin{theorem}\label{result}
+The set of pairs failing $(\LD)$ is a countable union of compact
+sets of upper box dimension zero. In particular its Hausdorff and
+packing dimensions are zero.
+\end{theorem}
+This addresses the two dimension questions in the last paragraph of
+de Mathan~\cite[p.~1007]{DM}, including the restriction to simultaneously
+badly approximable pairs. Whether the exceptional set is empty
+remains open in this argument. Requiring $D\mid r$ as well changes
+the conclusion, as explained in Section~\ref{limits}.
+
+
+\section{Divisibility and the second minimum}
+Use the space $X=\SL_3(\R)/\SL_3(\Z)$ of unimodular lattices. Denote
+successive minima for the maximum norm by $\lambda_i$. Put
+\[
+ u(x,y)=\begin{pmatrix}1&0&0\\ x&1&0\\ y&0&1\end{pmatrix},
+ \qquad L_z=u(\alpha,\beta)\Z^3,
+\]
+\[
+ T_t=\diag(e^{-t},e^t,1),\qquad B_s=\diag(e^{-s},1,e^s).
+\]
+Fix a bounded closed box and $D\ge1$, $\eta>0$. Let $F$ consist of
+the pairs in the box for which every admissible primitive triple with
+$D\mid q$, $q>0$ has product at least $\eta$. It is compact by
+continuity. The exceptional set is the union of such $F$ for integer
+boxes and reciprocal integer thresholds.
+
+\begin{lemma}\label{arith}
+There are $c,\delta>0$ depending only on $D,\eta$ such that for every
+$z\in F$, every positive integer $k$ and all $t,s\ge0$,
+\[
+ k\|k\alpha\|,\ k\|k\beta\|\ge c,\qquad
+ \lambda_2(T_tB_s L_z)\ge\delta .
+\]
+Here $\|\cdot\|$ denotes distance to the nearest integer.
+\end{lemma}
+\begin{proof}
+Take $q=Dk$, $r=D$ times a nearest integer to $k\alpha$, and $s'$
+nearest to $q\beta$ among integers $1\bmod D$. The common gcd is
+coprime to $D$. Dividing it out preserves divisibility and reduces
+the product or leaves it unchanged. Thus $\eta\le D^3 k\|k\alpha\|$.
+Interchange the slopes for the second bound.
+
+If two independent vectors of $L=T_t B_s L_z$ have maximum norm
+$<\delta$, saturate their span by taking its intersection with $L$.
+This plane lattice has a basis $v,w$ of maximum norms $<3\delta$.
+Indeed take a shortest Euclidean vector and reduce a completing vector
+along it into a centered interval. The perpendicular spacing is at
+most $\sqrt3\,\delta$ by the second independent vector, and the
+parallel part is at most $\sqrt3\,\delta/2$.
+
+
+Write $a,b$ for the original first coordinates of $v,w$, before
+applying $T_tB_su(\alpha,\beta)$. Choose $\delta$ so that
+$6D\delta<\min(1,\eta^{1/3})$. Neither coordinate can be zero
+since nonzero vectors with first coordinate zero have norm at least
+one. With $g=\gcd(a,b)$, choose coefficients $i,j$ of size at most
+$D$ representing $(b/g,-a/g)$ modulo $D$, not both zero. For $D=1$
+use $(1,0)$. Their gcd is coprime to $D$.
+
+The original first coordinate of $iv+jw$ is divisible by $D$.
+Saturation makes the gcd of its three integer coordinates exactly
+$\gcd(i,j)$. Divide it out and choose the sign. The result still has
+norm $<6D\delta$ in the scaled lattice, so its first coordinate
+is nonzero. The product of absolute coordinates is unchanged by
+diagonal scaling, and is $<\eta$. This contradicts membership in $F$.
+\end{proof}
+
+\section{Entropy on a boundary ray}\label{wall}
+Suppose $\Bdim F>0$. At least one coordinate projection has positive
+upper box dimension, by the product covering bound. Interchange the
+coordinates if necessary so that it is the first. Let
+\[
+  K=\ol{\{T_t L_z:t\ge0,\ z\in F\}} .
+\]
+This is compact by Mahler's criterion. Indeed, when $q\ne0$, the
+product of the first two absolute coordinates is at least $c$ by
+Lemma~\ref{arith}, and when $q=0$ a nonzero vector has norm at least
+one. Every $L\in K$ contains $e_3$ and satisfies
+\begin{equation}\label{avoid}
+        \lambda_2(B_s L)\ge\delta\qquad(s\ge0)
+\end{equation}
+by commutation and continuity. These statements require no control
+of $\lambda_1$ in the interior of the cone.
+
+We claim that $T_1$ on $K$ has positive topological entropy. By
+passing to a small closed subbox with first projection still of positive
+upper box dimension, we may suppose both coordinate differences
+at time zero are small.
+
+
+Fix $r>0$ small enough for uniform injectivity of group motions of
+size $e^2r$ on $K$, and take the subbox of diameter $<r$. We have
+\[
+ T_k u(x,y) T_{-k}=u(e^{2k}x,e^ky).
+\]
+Choose points from $F$ in this subbox lifting an $r e^{-2N}$-separated
+set in the first projection. For each pair, the first integer $k$ when
+the maximum scaled difference reaches $r$ satisfies $k\le N$. At
+that time its size is in $[r,e^2r]$. By compactness and injectivity
+the lattices are separated by a fixed positive distance. Along a
+subsequence the number of points grows exponentially in $N$,
+proving the claim.
+
+By the variational principle and ergodic decomposition there is
+a $T_1$-ergodic probability $\mu_0$ on $K$ with positive entropy.
+Put
+\[
+    \mu=\int_0^1 (T_t)_*\mu_0\,dt .
+\]
+This is invariant and ergodic for the real flow $T$. Indeed a
+flow-invariant set has constant measure under the translates, equal
+to zero or one by ergodicity of $\mu_0$. One may use exactly invariant
+representatives, or apply this argument on the constant-roof
+suspension. Entropy is affine under invariant decompositions, so
+$h_\mu(T_1)=h_{\mu_0}(T_1)>0$. The support of $\mu$ is a compact
+two-sided invariant subset of $K$.
+
+\begin{proposition}\label{tight}
+Suppose $\mu$ is a compactly supported, flow-ergodic $T$-invariant
+probability on $X$. Assume every lattice in its support contains
+$e_3$ and satisfies~\eqref{avoid}. If $h_\mu(T_1)>0$, then
+\[
+     \nu_R=\frac1R\int_0^R(B_s)_*\mu\,ds,\qquad R\ge1,
+\]
+is a tight family of probabilities.
+\end{proposition}
+We prove the proposition next. The argument has to account for the
+possibility that one vector becomes arbitrarily short.
+
+
+\section{How loss of mass would orient a short line}
+Suppose tightness fails. By Mahler compactness there are $R_j\to
+\infty$, $a_j\to\infty$ and $\theta>0$ with
+$\nu_{R_j}\{\lambda_1<e^{-a_j}\}\ge\theta$. Bounded $R$ use only a
+compact set. Write $\xi=e^{-a_j}<\delta$ and $R=R_j$. On
+$\lambda_1<\xi$ the shortest vector is unique up to sign by
+\eqref{avoid}. Let $p_i$ be the $\nu_R$-mass there for which its
+$i$th absolute coordinate is strictly largest.
+
+The following computation may be taken at thresholds with no mass
+on $\lambda_1=\xi$, by slightly increasing $\xi$ and relabeling $a_j$.
+Ties have zero measure. Indeed $\nu_R$ is $T$-invariant, and along a
+$T$-orbit any two nonzero coordinates of any lattice vector have
+equal absolute values at most once. Use countability and Fubini.
+Set
+\[
+       f_\xi(L)=\min\{\log(\lambda_1(L)/\xi),0\}.
+\]
+It is 1-Lipschitz in either time. At each strict maximum in the
+deep region its directional derivatives are just those of the log
+of that coordinate. Outside the closed region they vanish. Integrate
+the $T$-derivative by invariance, and the $B$-derivative along the
+averaging interval, to obtain
+\[
+ -p_1+p_2=0,\qquad
+ -p_1+p_3=\frac1R\int\big(f_\xi(B_RL)-f_\xi(L)\big)\,d\mu(L)\le0 .
+\]
+The initial value is zero for large $j$ by compactness. Local finiteness
+of candidate vectors justifies differentiating the minimum, and the
+Lipschitz bounds justify both integrations. Thus $p_1\ge\theta/3$.
+
+Apply $T_{-a_j/2}$ to these first-coordinate points. By invariance
+the same lower mass holds for lattices having a vector $v$ with
+\begin{equation}\label{axis}
+ 0<|v_1|<e^{-a_j/2},\qquad
+       \max(|v_2|,|v_3|)\le e^{-a_j/2}|v_1|.
+\end{equation}
+This shift makes the first direction dominant by a diverging factor.
+
+
+\section{Two rescalings of the same event}\label{transport}
+Choose $s_j\in[0,R_j]$ so that $B_{s_j}L$ has a vector
+as in~\eqref{axis} for $\mu$-mass at least $\theta/4$. For each of
+the two choices
+\[
+ S_j=B_{s_j}T_{-2s_j}=\diag(e^{s_j},e^{-2s_j},e^{s_j}),
+ \qquad
+ S'_j=B_{s_j}T_{-s_j/2}=\diag(e^{-s_j/2},e^{-s_j/2},e^{s_j}),
+\]
+the same lower bound holds by $T$-invariance. For all $L\in\supp\mu$
+both images still satisfy $\lambda_2\ge\delta$, since both time
+shifts preserve the support.
+
+For $A_j$ equal to either sequence let $E_j(A)$ denote the set where
+$A_jL$ has a vector satisfying~\eqref{axis} with $e^{-a_j/2}$
+replaced in both places by $b_j=e^{-a_j/4}$. For every measurable
+$H$ of positive $\mu$-measure,
+\begin{equation}\label{hit}
+       \liminf_j\mu(H\cap E_j(A))>0 .
+\end{equation}
+Indeed finitely many fixed $T$-translates of $H$ cover all but
+$\theta/8$ in measure by ergodicity. To see the finite assertion,
+take the supremum of the measures of finite unions. A countable
+union realizing that supremum is invariant modulo null sets.
+For large $j$ the inverse of each fixed translate sends the stronger
+event into $E_j(A)$, since $T$ commutes with $A_j$ and multiplies
+coordinate ratios by bounded factors. Summing over the finite list
+proves~\eqref{hit}.
+
+\paragraph{Local coordinates.}
+The support lies in the locus of lattices containing $e_3$. In a
+sufficiently small neighborhood of a point $L_0$ of the support,
+any $g$ close to $I$ with $gL_0$ in that locus fixes $e_3$.
+Indeed $g^{-1}e_3\in L_0$ is near $e_3$. In this stabilizer use
+product coordinates
+\[
+         L=T_\tau u(x,y)L_w
+\]
+with $L_w$ on a transverse local section. All parameters are bounded
+in a finite choice of such boxes.
+
+
+\section{The conditional distributions are atomic}
+For points $L,L'$ in one box with the same $w$, their images under
+$A_j$ differ by the left action of
+\[
+   T_{\tau'}\big(A_j u(x'-x,y'-y)A_j^{-1}\big)T_{-\tau}.
+\]
+For $S_j$ the middle matrix is $u(e^{-3s_j}(x'-x),y'-y)$.
+For $S'_j$ it is $u(x'-x,e^{3s_j/2}(y'-y))$. Use the second
+expression only when $y'=y$. In either allowed case the matrix
+and its inverse are uniformly bounded.
+
+If both points belong to $E_j(A)$, this matrix takes the short
+vector of one to a vector of norm $O(b_j)$ in the other lattice.
+It must be parallel to the other's short vector, since otherwise
+$\lambda_2<\delta$ for large $j$. Divide by the nonzero first
+coordinate and undo the two bounded $T$ factors. The middle matrix
+adds its two parameters to the corresponding ratios. Therefore
+\begin{align}
+ |y'-y|&\ll b_j &&(L,L'\in E_j(S),\ w'=w), \label{atomy}\\
+ |x'-x|&\ll b_j &&(L,L'\in E_j(S'),\ w'=w,\ y'=y). \label{atomx}
+\end{align}
+In particular the potentially large second shear in the second
+rescaling never enters the comparison.
+
+We use these inequalities under any countably generated measurable
+conditioning whose fibers lie in single boxes at a fixed $w$.
+First the conditional distribution of $y$ is purely atomic.
+Otherwise let $H$ be the points where the conditional $y$-mass of
+the singleton at their coordinate is zero. This is measurable by
+shrinking rational-radius intervals. If it has positive measure,
+the restriction to $H$ gives atomless $y$-measures on the fibers.
+For clarity, sample $L,L'$ independently from the same conditional
+measure after choosing the fiber by its marginal law. Jensen's
+inequality and~\eqref{atomy} give
+\[
+  \mu(E_j(S)\cap H)^2\le
+    \Pr\{0<|y'-y|\le C b_j\}\longrightarrow0 .
+\]
+Indeed joint membership with equal $y$ has probability zero on
+$H$, and the displayed probability tends to zero by continuity
+from above, or dominated convergence. This contradicts~\eqref{hit}.
+Conditioning further on $y$
+and using~\eqref{atomx} proves the identical assertion for $x$.
+Thus almost every original fiber measure is carried by countably
+many bounded $T$-orbit segments.
+
+
+\section{Why this forces zero entropy}\label{atomicent}
+Let $f=T_1$. Take a finite partition $\pcell$ of the support obtained
+from sufficiently small flow boxes, with a fixed rule for overlaps.
+Use open rectangles in flow coordinates whose closures lie in larger
+boxes. These can be taken inside the product charts of
+Section~\ref{transport} in the local locus containing $e_3$.
+Let $\cF$ record the entire $\pcell$-name at times $0,-1,-2,\ldots$.
+
+\paragraph{The past fixes the transverse coordinate.}
+If two points have the same past, the small relative matrices $g_k$
+from $f^{-k}L$ to $f^{-k}L'$ satisfy
+$g_{k+1}=T_{-1}g_k T_1$. Indeed the conjugated matrix still lies
+within the larger injectivity neighborhood by uniform compactness
+and the prescribed small mesh. Each $g_k$ fixes $e_3$. Boundedness
+of $T_{-k}g_0 T_k$ for all $k\ge0$ forces the entries $(1,2)$ and
+$(3,2)$ to vanish. The third column and determinant then give
+$g_0=T_\tau u(x,y)$ with small parameters. Local uniqueness of
+the product coordinates gives the same $w$. Use boxes with a
+margin in the product charts to ensure this local uniqueness.
+The preceding section therefore applies to the fibers of $\cF$.
+
+\paragraph{Names on one flow segment.}
+On any segment $T_tL$ of bounded length the number of different
+$\pcell$-names at times $1,\ldots,N$ is $O_{\pcell}(N+1)$ for a fixed
+length bound. For each defining box, split the segment into a bounded
+number of intervals so short that meeting the box puts the entire
+interval inside its larger flow chart. There the orbit moves at unit
+speed in one coordinate, so membership changes at most twice.
+The same reasoning applies to each of the $N$ translated segments.
+
+Each conditional probability given $\cF$ puts mass $1-\gamma$ or
+more on finitely many such segments for any $\gamma>0$. Its
+$N$-name entropy divided by $N$ thus has limsup at most
+$\gamma\log|\pcell|$. Let $\gamma\downarrow0$ and use bounded
+convergence. The entropy chain rule identifies the integrated ratio
+with $h_\mu(f,\pcell)$. Partitions of this kind have arbitrarily small
+mesh, so $h_\mu(f)=0$, proving Proposition~\ref{tight}.
+
+
+\section{Passage to the full diagonal group}\label{endsection}
+Return to the probability constructed in Section~\ref{wall}.
+Proposition~\ref{tight} yields a sequence $R_j\to\infty$ such that
+$\nu_{R_j}$ tends weakly to a probability $\nu$ on $X$. Since the
+flows commute and a fixed translation of $[0,R_j]$ changes a vanishing
+fraction of its length, $\nu$ is invariant under the entire positive
+diagonal group $\flow=\{T_t B_s:t,s\in\R\}$.
+
+Each $\nu_R$ is a mixture of translates of $\mu$ by maps commuting
+with $T_1$. Thus $h_{\nu_R}(T_1)=h_\mu(T_1)>0$ by the affine entropy
+formula for invariant measures. Entropy is upper semicontinuous here
+when the limit has mass one~\cite[Theorem 2.9]{EFS}. We include a
+proof for this application in Section~\ref{usc}. Consequently
+\[
+           h_\nu(T_1)\ \ge\ h_\mu(T_1)>0.
+\]
+Every $\nu_R$ gives full mass to the closed set
+$C_\delta=\{L:\lambda_2(L)\ge\delta\}$, hence so does $\nu$.
+By ergodic decomposition for $\flow$ and affinity of $T_1$-entropy,
+there exists an $\flow$-ergodic component of $\nu$ giving full mass
+to $C_\delta$ and having positive $T_1$-entropy.
+
+Theorem~1.3 and Corollary~1.4 of Einsiedler, Katok and
+Lindenstrauss~\cite{EKL} now force this component to be Haar probability,
+since $3$ is prime. But $X\setminus C_\delta$ contains a nonempty
+open set, as is seen near $\diag(a,a,a^{-2})\Z^3$ for $0<a<\delta$.
+Haar probability has full support. This contradiction proves
+$\Bdim F=0$ whenever $F$ is nonempty. The countable covering in
+Section~2 proves Theorem~\ref{result}.\hfill$\square$
+
+\paragraph{Where nonescape enters.}
+The above support restriction alone permits lattices with one
+arbitrarily short vector. Applying a compact-orbit version of entropy
+rigidity directly to the whole cone would omit the issue addressed
+by Proposition~\ref{tight}.
+
+
+\section{Entropy under a tight limit}\label{usc}
+Here is an independent justification of the entropy step. Equip the
+group with a right-invariant Riemannian distance and use the quotient
+distance on $X$. For a compact $J\subset X$, take $\rho$ small enough
+that relative motions of size $3L\rho$ are unique at points of $J$,
+where $L\ge1$ bounds the Lipschitz constant of conjugation by $f=T_1$.
+Let $\pcell$ have finitely many cells of diameter $<\rho/2$ in $J$,
+and one cell $J^c$. We claim for each compactly supported invariant
+probability $\omega$ that
+\begin{equation}\label{tail}
+ h_\omega(f)\le h_\omega(f,\pcell)+\omega(J^c)\log C ,
+\end{equation}
+where $C$ is independent of $J,\rho,\omega$.
+
+Cover the support by $M$ initial charts of lifts of diameter $<\rho$
+in the group. In a fixed length-$N$ name, track the chosen lifts
+under left multiplication by $f$. Keep clusters of diameter at most
+$\rho$ at every time so far. At the next step the diameter becomes
+at most $L\rho$. If the new cell lies in $J$, every relative motion
+is the unique small motion between the quotient points, of size at
+most $\rho$. Otherwise use at most $C$ pieces of diameter $\rho$ by
+local doubling in the group. Thus $M C^b$ clusters suffice if the
+name has $b$ outside times.
+
+Inside a cluster the relative matrices $g$ to a reference lift satisfy
+$|f^i(g-I)f^{-i}|\ll\rho$ for $0\le i<N$, with the entrywise norm.
+Pack the ball for the norm
+\[
+              V\longmapsto\max_{0\le i<N}|f^i V f^{-i}|
+\]
+on the nine-dimensional matrix space. For any $\gamma>0$ this
+gives at most $C_{\rho,\gamma}$ sets of orbit diameter $<\gamma$,
+independent of $N$. Indeed the conjugated matrices stay near $I$,
+where entrywise and group distances are comparable. The packing
+bound follows by comparing volumes of norm balls.
+
+
+\noindent For a finite test partition $\cR$, take disjoint compact cores in its
+atoms with total omitted measure $\zeta$ arbitrarily small. Use
+$\gamma$ below the minimum distance between distinct cores.
+Given the coarse name, a refined cluster, and the times omitted,
+only the omitted symbols are undetermined. The binary omission name
+has entropy at most $N H_2(\zeta)$, with $H_2$ binary entropy in nats.
+Averaging the logarithm of the cluster count, dividing by $N$ and
+passing to the limit gives
+\[
+ h_\omega(f,\cR)\le h_\omega(f,\pcell)+\omega(J^c)\log C
+       +H_2(\zeta)+\zeta\log|\cR|.
+\]
+Let $\zeta\to0$ and take the supremum to get~\eqref{tail}.
+Apply this to $\omega=\nu_{R_j}$. Choose $J$ with $\nu$-null
+boundary and $\nu(J)$ arbitrarily near one, and choose $\pcell$ with
+$\nu$-null boundaries. Every fixed block entropy converges. Taking
+the infimum of normalized block entropies gives upper semicontinuity
+for $\pcell$. Now~\eqref{tail} proves the assertion of Section~\ref{endsection}.
+
+\section{Consequences and limits}\label{limits}
+\paragraph{Any number of factors.}
+For $d\ge2$ replace the product in~\eqref{div} by
+$q\prod_{i=1}^d |q\alpha_i-p_i|$ and require the whole tuple to
+be primitive. Success for any pair suffices by taking nearest
+integers in all other coordinates. Thus an exception projects to a
+pair exception in every coordinate pair. On each bounded box, take
+the countably many choices of zero-upper-box pieces for the pairs
+$(1,i)$, $2\le i\le d$. The resulting intersections are compact and
+have upper box dimension zero by embedding into the product of those
+pieces, with Lipschitz inverse on the image.
+
+\paragraph{Prescribed shifts.}
+At fixed $D$ the infimum in~\eqref{div} is zero exactly when
+\[
+  \inf_{k\ge1} k\,\|k\alpha-u/D\|\,\|k\beta-v/D\|=0
+\]
+for some $(u,v)\bmod D$ with $\gcd(u,v,D)=1$.
+
+
+Indeed put $q=Dk$ and pass to fixed numerator residues along a
+sequence with product tending to zero. Conversely multiply back
+by $D$ and remove the common gcd, which is coprime to $D$.
+The theorem need not produce a preassigned nonzero shift. Kim's
+Theorem~1.6~\cite{Kim} gives dimension one for the larger set of
+slope pairs admitting \emph{some} real shift pair with positive
+liminf. The finite family of shifts here must all fail at one level
+to produce an exception.
+
+\paragraph{The more restrictive condition.}
+For $(\mathrm{Ldiv2})$ we also demand $D\mid r$. Take
+$\alpha=\beta\in\Bad_1$ and $D>1$. Primitivity forces $r\ne s$.
+One error is at least $1/2$ and both are at least $c_\alpha/q$.
+Thus the product is uniformly positive. This diagonal gives a
+one-dimensional family of exceptions by Schmidt's theorem~\cite{Sch}. For
+the upper bound, failure forces positive infimum at the shift pair
+$(0,1/D)$ by the preceding gcd argument. Hence Kim's result gives
+Hausdorff dimension exactly one for these exceptions. This distinction
+also explains why a single linear congruence in Lemma~\ref{arith}
+is essential.
+
+
+\paragraph{What a zero dimension bound leaves open.}
+At $D=1$ the primitive restriction does not change the usual
+zero-infimum condition because a common factor can be removed.
+A universal existence theorem for~\eqref{div} would therefore imply
+the classical Littlewood conjecture. The present argument instead
+rules out positive-dimensional families of exceptions.
+
+
+\section{A check on the order of conditioning}
+There is a concrete obstruction to dropping $y'=y$ in~\eqref{atomx}.
+It concerns the local inference from the short lines and the second
+minimum alone. Take integers $k\ge2$, $H\ge 4k$, $c=1/(4H)$, and
+\[
+ L=\begin{pmatrix}1&0&0\\0&1&0\\0&c&1\end{pmatrix}\Z^3,\quad
+ L'=u(1/k,c/k)L,\qquad A=\diag(H^{-1},H^{-1},H^2).
+\]
+Here $A$ is the second rescaling with $s=2\log H$. Both original
+lattices contain $e_3$ and stay in a compact chart for $k$ large.
+Their images have first-axis vectors of lengths $1/H$ and $k/H$.
+Yet the two $x$ coordinates differ by the fixed amount $1/k$.
+
+Indeed in either image the coordinates are
+$(a/H,t/H,H^2(ct+d))$, with integers $a,b,d$, and $t=b$ or
+$t=b+a/k$ respectively. Norm below one requires $|t|<H$ and thus
+$|ct|<1/4$. It forces $d=0$. If $t\ne0$, the last coordinate has
+magnitude at least $H/(4k)\ge1$. Hence every such vector lies on
+the first axis, and both second minima are at least one.
+This disproves the unrestricted local comparison. It does not give
+an invariant measure as in Proposition~\ref{tight}.
+
+
+\section*{AI-Assistance Disclosure}
+Proof exploration, manuscript drafting, multi-role internal mathematical auditing, verification scripting, and \LaTeX{} typesetting were conducted with AI assistance (OpenAI Astra 6.3). All theorems and proofs in this paper are unconditional and do not rely on numerical or symbolic computation; the accompanying verification archive is provided solely as an independent sanity check on finite identities and instances. Independent human peer review and formal historical priority remain unestablished.
+
+\begin{thebibliography}{9}
+\bibitem{DM} B.~de Mathan.
+\href{https://doi.org/10.5802/jtnb.1303}{Simultaneous Diophantine
+approximation with a divisibility condition}. J.~Th\'eor. Nombres
+Bordeaux \textbf{36} (2024), 987--1008. See pp.~988 and 1007.
+\bibitem{EFS} M.~Einsiedler, L.~Fishman and U.~Shapira.
+\href{https://arxiv.org/pdf/0908.2350}{Diophantine approximations
+on fractals}. Geom. Funct. Anal. \textbf{21} (2011).
+See the preprint, Theorem~2.9.
+\bibitem{EKL} M.~Einsiedler, A.~Katok and E.~Lindenstrauss.
+\href{https://doi.org/10.4007/annals.2006.164.513}{Invariant measures
+and the set of exceptions to Littlewood's conjecture}.
+Ann. of Math. \textbf{164} (2006), 513--560.
+\bibitem{Kim} W.~Kim. \href{https://arxiv.org/pdf/2403.16559}{On divergent on average trajectories for higher rank actions}. Preprint, Theorem~1.6.
+\bibitem{Sch} W.~M.~Schmidt. On badly approximable numbers and certain
+games. Trans. Amer. Math. Soc. \textbf{123} (1966), 178--199.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,5 @@
+Primitive kernel after gcd removal: 1048576 cases
+Axis masses by exact polygon clipping: 4160 truncated triangles
+Two diagonal conjugations: exact integer weights
+Counterexample without equal y: 68 lattice pairs, 70669 positive t values
+All checks passed. These finite checks do not prove tightness or the dimension result.
